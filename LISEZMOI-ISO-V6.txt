@@ -1,0 +1,20 @@
+UNIX V6 (1975) : ISO démarrable sous QEMU
+=========================================
+Organisation de l'ISO (comme l'ISO V7/x86 de Nordier : chargeur, archive du système, textes) :
+  boot/                       chargeur isolinux, noyau Linux 6.12 (Alpine, virt) et initramfs
+  boot/boot.cat               catalogue de démarrage El Torito
+  unix-v6-simh-linux86.tar.gz le système lui-même : SIMH 3.9 pour Linux x86_64 (statique), disques V6, lanceur, licence
+  autre/                      ce texte et la licence Caldera du logiciel UNIX
+
+Lancer sous QEMU :
+  qemu-system-x86_64 -m 512 -cdrom UNIX-V6-QEMU.iso -boot d -nic none
+  (sur Mac Intel : ajouter -accel hvf -cpu Haswell ; la fenêtre cocoa s'ouvre)
+Ce qui se passe : QEMU démarre Linux, qui lance SIMH (PDP-11/45), qui démarre V6. Au prompt @ : taper rkunix ; login : root.
+
+Important
+- V6 n'est pas démarré par le PC : c'est SIMH, dans un mini-Linux, qui émule le PDP-11. Le PC ne voit que Linux.
+- Le disque V6 est copié en mémoire à chaque démarrage et jeté à l'arrêt : RIEN n'est sauvegardé. Pour en sortir, fermez la fenêtre QEMU.
+- Le raccourci Ctrl-E de SIMH (arrêt propre puis « q ») n'a PAS fonctionné dans nos essais sous QEMU (touche envoyée par le moniteur) ; Ctrl-D, lui, arrive bien dans V6.
+- Pas de réseau (-nic none). Clavier : disposition US par défaut.
+- V6 n'est pas POSIX : shell de Thompson (ni for, ni while), cd s'appelle chdir, l'horloge indique 1994.
+Dépôt privé associé : Leo-76/UNIX-V6.

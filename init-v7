@@ -1,0 +1,24 @@
+#!/bin/busybox sh
+# init de l'ISO « UNIX V7 sous SIMH » : prépare le système minimal, décompresse l'image disque, lance SIMH sur la console.
+/bin/busybox mkdir -p /proc /sys /dev /tmp /work
+/bin/busybox mount -t proc proc /proc
+/bin/busybox mount -t sysfs sysfs /sys
+/bin/busybox mount -t devtmpfs dev /dev
+/bin/busybox mount -t tmpfs tmpfs /work -o size=300m
+export PATH=/bin
+clear
+echo "UNIX Version 7 (1979) sous SIMH : PDP-11/70, disque RP06 (ISO QEMU)."
+echo "Préparation du disque (décompression, quelques secondes)..."
+bunzip2 -c /disques/v7-rp06-0.disk.bz2 > /work/disque.rp06
+printf 'set cpu 11/70\nset cpu 2M\nset cpu idle\nset rp0 rp06\natt rp0 disque.rp06\nboot rp0\n' > /work/v7.ini
+cd /work
+echo
+echo "Après « Disabling XQ » : tapez boot ; au « : » tapez hp(0,0)nunix ; au # tapez Ctrl-D."
+echo "Login : root, mot de passe : root."
+echo "Sortie propre : sync trois fois, puis Ctrl-E, puis q (la machine s'arrête)."
+echo
+setsid sh -c 'exec /bin/pdp11 v7.ini' </dev/console >/dev/console 2>&1
+echo
+echo "SIMH est terminé : arrêt de la machine."
+sync
+poweroff -f
