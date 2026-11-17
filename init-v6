@@ -14,7 +14,8 @@ echo "UNIX Version 6 (1975) sous SIMH : PDP-11/45, disque RK05 (ISO QEMU)."
 echo "Au prompt @ : tapez rkunix, puis login : root."
 echo "Sortie propre : tapez sync, puis Ctrl-E, puis q (la machine s'arrête)."
 echo
-setsid sh -c 'exec /bin/pdp11 v6.ini' </dev/console >/dev/console 2>&1
+# setsid -c : SIMH doit avoir un terminal de contrôle, sinon Ctrl-E (caractère d'interruption de SIMH) n'est jamais livré
+setsid -c /bin/pdp11 v6.ini </dev/console >/dev/console 2>&1
 echo
 echo "SIMH est terminé : arrêt de la machine."
 sync

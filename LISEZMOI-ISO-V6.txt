@@ -14,7 +14,7 @@ Ce qui se passe : QEMU démarre Linux, qui lance SIMH (PDP-11/45), qui démarre 
 Important
 - V6 n'est pas démarré par le PC : c'est SIMH, dans un mini-Linux, qui émule le PDP-11. Le PC ne voit que Linux.
 - Le disque V6 est copié en mémoire à chaque démarrage et jeté à l'arrêt : RIEN n'est sauvegardé. Pour en sortir, fermez la fenêtre QEMU.
-- Le raccourci Ctrl-E de SIMH (arrêt propre puis « q ») n'a PAS fonctionné dans nos essais sous QEMU (touche envoyée par le moniteur) ; Ctrl-D, lui, arrive bien dans V6.
+- Sortie propre : sync (trois fois pour V7), puis Ctrl-E (SIMH s'arrête), puis « q » : la machine s'éteint. Fermer la fenêtre QEMU suffit aussi.
 - Pas de réseau (-nic none). Clavier : disposition US par défaut.
 - V6 n'est pas POSIX : shell de Thompson (ni for, ni while), cd s'appelle chdir, l'horloge indique 1994.
 Dépôt privé associé : Leo-76/UNIX-V6.

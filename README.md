@@ -34,11 +34,15 @@ docker run --rm --platform linux/amd64 -v DOSSIER_DES_VOLUMES:/in:ro -v $PWD:/sr
 ## Ce qui est vérifié (17 novembre 2026, QEMU 11.1.2 MacPorts, iMac Intel, `-accel hvf -cpu Haswell`, sans fenêtre)
 - **V6** depuis l'ISO final : démarrage Linux, SIMH, `@`, `rkunix`, login `root`, `ls`, `who` (captures par `screendump`).
 - **V7** depuis l'ISO final : `boot`, `hp(0,0)nunix`, `mem = 2020544`, Ctrl-D, login `root`, `ls`, `who`.
+- **Sortie propre** (`sync`, Ctrl-E, `q`) : SIMH s'arrête puis la VM s'éteint, QEMU se termine avec le code 0 (V6 et V7).
 - Les touches ont été envoyées par le moniteur QEMU (`sendkey`), pas par un clavier réel.
+
+![V6 : Ctrl-E, Simulation stopped](captures/03-v6-ctrl-e.png)
+![V7 : Ctrl-E, Simulation stopped](captures/04-v7-ctrl-e.png)
 
 ## Limites
 - **Rien n'est sauvegardé** : le disque est copié (V6) ou décompressé (V7, 174 Mo) en mémoire à chaque démarrage et jeté à l'arrêt. Pour en sortir, fermer la fenêtre QEMU.
-- **Ctrl-E de SIMH (arrêt propre) n'a pas fonctionné** dans nos essais (Ctrl-D, lui, arrive bien dans V6 et V7). Cause non cherchée.
+- **Ctrl-E de SIMH (arrêt propre) : corrigé le 17 novembre 2026.** Cause : SIMH règle le caractère d'interruption du terminal sur Ctrl-E et compte sur le terminal pour lui envoyer un signal ; mon `init` le lançait sans **terminal de contrôle**, donc Ctrl-E était avalé. Correction : `setsid -c /bin/pdp11 ...` dans `init-v6` et `init-v7`. Vérifié : `sync`, Ctrl-E, `q` arrêtent SIMH puis éteignent la VM (QEMU se termine avec le code 0), pour V6 et pour V7.
 - **Non testé** : la fenêtre graphique `cocoa`, les accélérations autres que `hvf`, un autre QEMU, un vrai clavier, un démarrage sur matériel réel, la disposition de clavier autre que US.
 - Pas de réseau (`-nic none`). Mot de passe `root` de V7 : `root` (machine sans réseau).
 - Licences : SIMH MIT, Linux GPL, Alpine/busybox (GPL), logiciel UNIX V6/V7 Caldera. Les sources GPL de ces composants sont celles d'Alpine ; elles ne sont pas redistribuées ici en plus des binaires : à régler avant tout partage hors de ce dépôt privé.

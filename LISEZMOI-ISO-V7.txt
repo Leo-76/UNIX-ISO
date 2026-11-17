@@ -15,6 +15,6 @@ Après « Disabling XQ » : boot ; au « : » : hp(0,0)nunix ; au # : Ctrl-D ; l
 Important
 - V7 n'est pas démarré par le PC : c'est SIMH, dans un mini-Linux, qui émule le PDP-11. (La V7 pour PC x86 de Nordier, elle, démarre directement : dépôt UNIX-V7-X86.)
 - Le disque V7 est décompressé en mémoire à chaque démarrage (174 Mo) et jeté à l'arrêt : RIEN n'est sauvegardé. Pour en sortir, fermez la fenêtre QEMU.
-- Le raccourci Ctrl-E de SIMH (arrêt propre) n'a PAS fonctionné dans nos essais sous QEMU ; Ctrl-D, lui, arrive bien.
+- Sortie propre : sync (trois fois pour V7), puis Ctrl-E (SIMH s'arrête), puis « q » : la machine s'éteint. Fermer la fenêtre QEMU suffit aussi.
 - Pas de réseau (-nic none). Clavier : disposition US par défaut. Mot de passe root « root » : machine virtuelle sans réseau.
 Dépôt privé associé : Leo-76/UNIX-V7-SIMH.

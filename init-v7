@@ -17,7 +17,8 @@ echo "Après « Disabling XQ » : tapez boot ; au « : » tapez hp(0,0)nunix ; a
 echo "Login : root, mot de passe : root."
 echo "Sortie propre : sync trois fois, puis Ctrl-E, puis q (la machine s'arrête)."
 echo
-setsid sh -c 'exec /bin/pdp11 v7.ini' </dev/console >/dev/console 2>&1
+# setsid -c : SIMH doit avoir un terminal de contrôle, sinon Ctrl-E (caractère d'interruption de SIMH) n'est jamais livré
+setsid -c /bin/pdp11 v7.ini </dev/console >/dev/console 2>&1
 echo
 echo "SIMH est terminé : arrêt de la machine."
 sync
